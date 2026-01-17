@@ -21,7 +21,7 @@ const LoadModel = forwardRef(
     const group = useRef();
     const { scene, animations } = useGLTF(`/${model}.glb`);
     const { actions, names } = useAnimations(animations, group);
-    console.log(actions, names, animations);
+
     // ▶️ PLAY ANIMATION
 
     useEffect(() => {

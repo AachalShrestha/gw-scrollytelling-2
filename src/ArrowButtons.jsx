@@ -13,7 +13,8 @@ const ArrowButtons = forwardRef(function ArrowButtons(
   const NORMAL_SPEED = 0.2;
   const BOOSTED_SPEED = 0.7;  
   useEffect(() => {
-    // set base opacity for all arrows
+    // set base opacity for all arrowsµ µ
+    console.log(isPressed)
     gsap.set(".arrow", { opacity: 0.3 });
 
     // animate only active arrows
@@ -26,6 +27,29 @@ const ArrowButtons = forwardRef(function ArrowButtons(
     });
   }, []);
 
+ useEffect(() => {
+  const handleKeyDown = (e) => {
+    if (e.code === "Space") {
+      setSpeed(BOOSTED_SPEED);
+      setIsPressed(true);
+    }
+  };
+
+  const handleKeyUp = (e) => {
+    if (e.code === "Space") {
+      setSpeed(NORMAL_SPEED);
+      setIsPressed(false);
+    }
+  };
+
+  window.addEventListener("keydown", handleKeyDown);
+  window.addEventListener("keyup", handleKeyUp);
+
+  return () => {
+    window.removeEventListener("keydown", handleKeyDown);
+    window.removeEventListener("keyup", handleKeyUp);
+  };
+}, []);
   return (
     <div
       className="arrowButtons-container"
