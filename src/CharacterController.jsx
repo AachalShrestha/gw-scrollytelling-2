@@ -28,21 +28,21 @@ export default function CharacterController({ followCamera, anglefactor, setReal
    const [, get] = useKeyboardControls();
   useEffect(() => {
     if (!copyRef.current) return;
-    console.log("hasLeftStart changed:", hasLeftStart.current, startAnimDone);
+
     if(hasLeftStart.current && startAnimDone){
-      console.log("Fading out copyRef");
+
       gsap.to(copyRef.current, {
       opacity: 0,
       duration: 1,
       });
     }else if(!hasLeftStart.current && startAnimDone){
-      console.log("Fading in copyRef");
+
       gsap.to(copyRef.current,  {
       opacity: 1,
       duration: 1,
       });
     } else if(!hasLeftStart.current && !startAnimDone){
-      console.log("Fading in copyRef");
+
       gsap.to(copyRef.current,  {
       opacity: 0,
       duration: 1,

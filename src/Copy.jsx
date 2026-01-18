@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { forwardRef } from "react";
-const Copy = forwardRef(({ distanceTraveled, reachedPlanet, planetReached }, ref)=> {
+const Copy = forwardRef(({ distanceTraveled, reachedPlanet, planetReached, setPlayGwAnim }, ref)=> {
   const textRefs = useRef([]);
   const waveVideoRef = useRef(null);
 
@@ -38,6 +38,9 @@ const Copy = forwardRef(({ distanceTraveled, reachedPlanet, planetReached }, ref
     const { start, end } = texts[i];
     const isActive = distanceTraveled >= start && distanceTraveled < end;
 
+    if(start === 90 ){
+      setPlayGwAnim(true)
+    }
     gsap.to(el, {
       opacity: isActive ? 1 : 0,
       duration: 1,

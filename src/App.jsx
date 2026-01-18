@@ -1,6 +1,6 @@
 import { Canvas, useFrame, useThree, extend, useLoader } from '@react-three/fiber'
 import { Html, Edges, FirstPersonControls, GizmoHelper, GizmoViewcube, GizmoViewport,  OrbitControls, Outlines, KeyboardControls} from '@react-three/drei'
-import React, { useRef, useLayoutEffect, useEffect, useState } from 'react'
+import React, { useRef, useLayoutEffect, useEffect, useState, Suspense } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import './App.css'
@@ -16,6 +16,7 @@ import Rocket from './Rocket'
 import CustomStars from './Start'
 import SpaceComponents from './SpaceComponents'
 import useScrollAnimation from './hooks/useScrollAnimation'
+import { preloadModels } from './hooks/preLoadModels'
 import Grid from './Grid'
 import Copy from './Copy'
 import ArrowButtons from './ArrowButtons'
@@ -65,6 +66,7 @@ export default function App() {
   const NORMAL_SPEED = 0.2;
   const BOOSTED_SPEED = 0.7;  
   const [spaceData, setSpaceData] = useState(spaceDataJSON)
+  const [playGwAnim, setPlayGwAnim] = useState(false)
 
   const [isPressed, setIsPressed] = useState(false);
 
@@ -78,6 +80,7 @@ export default function App() {
       scrub: 5,
     },
   }); */
+  preloadModels(spaceData)
   useScrollAnimation({
     copyRefs: [copy1, copy2, copy3, copy4, copy5],
     earthRef,
@@ -121,7 +124,7 @@ useEffect(() => {
 }, [realDistanceTravelled, spaceData]);
 
 //SPACE BAR PRESS HANDLER
- useEffect(() => {
+/*  useEffect(() => {
   const handleKeyDown = (e) => {
     if (e.code === "Space") {
       setSpeed(BOOSTED_SPEED);
@@ -143,7 +146,7 @@ useEffect(() => {
     window.removeEventListener("keydown", handleKeyDown);
     window.removeEventListener("keyup", handleKeyUp);
   };
-}, []);
+}, []); */
 const gltf = useLoader(GLTFLoader, '/gw-holes.glb')
 
   return (
@@ -201,14 +204,16 @@ const gltf = useLoader(GLTFLoader, '/gw-holes.glb')
          <group ref={earthRef}> 
             <LoadModel position={[0, 0, 0]} scale={0.22} model="earth3" color="#0E5173" />
         </group>
-        
-    <SpaceComponents
-    data={spaceData}
-    planetRefs={planetRefs}
-    distanceScale={distanceScale}
-    ANGLE_FACTOR={ANGLE_FACTOR}
-    />
-              
+    <Suspense fallback={null}>    
+      <SpaceComponents
+      data={spaceData}
+      planetRefs={planetRefs}
+      distanceScale={distanceScale}
+      ANGLE_FACTOR={ANGLE_FACTOR}
+      reachedPlanet={reachedPlanet.name}
+      distanceTraveled={realDistanceTravelled}
+      />
+    </Suspense>          
       
    <group ref={rocketRef}>
     <CharacterController
@@ -239,14 +244,12 @@ const gltf = useLoader(GLTFLoader, '/gw-holes.glb')
         angle={Math.PI * 0.7} // angle of the dot pattern
         scale={1.2} // scale of the dot pattern
       />
-      {/* <Pixelation
-        granularity={1} // pixel granularity
-      /> */}
+
       <Outlines
-                      thickness={3}
-                      color={"#ffffff"}
-                      angle={0}
-                    />
+        thickness={3}
+        color={"#ffffff"}
+        angle={0}
+      />
     </EffectComposer>
  </Canvas>
 
@@ -286,7 +289,7 @@ const gltf = useLoader(GLTFLoader, '/gw-holes.glb')
         </div> */}
 
       <ArrowButtons ref={arrowButtonsRef} setSpeed={setSpeed}/>   
-      <Copy distanceTraveled={localDistanceTravelled} reachedPlanet={reachedPlanet}   ref={reachedPlanetCopyRef}/>
+      <Copy distanceTraveled={localDistanceTravelled} reachedPlanet={reachedPlanet}   ref={reachedPlanetCopyRef} setPlayGwAnim={setPlayGwAnim}/>
       <DistanceCount distanceFromEarth={realDistanceTravelled} ref={distanceCounterRef}/>
 
     {/*   <div className='reachedPlanet'>s
@@ -298,7 +301,7 @@ const gltf = useLoader(GLTFLoader, '/gw-holes.glb')
       <div
         id="scroll-container"
         style={{
-          height: "900vh",
+          height: "1350vh",
           position: "relative",
           zIndex: 0,
         }}

@@ -1,13 +1,16 @@
 import React, { useRef } from 'react';
 import { Html } from '@react-three/drei';
 import LoadModel from './LoadModel';
-import LoadModel2 from './LoadModel2';
+import Model from './try/Model';
 
-export default function SpaceComponents({ data, planetRefs, distanceScale, ANGLE_FACTOR }){
+
+
+export default function SpaceComponents({ data, planetRefs, distanceScale, ANGLE_FACTOR, reachedPlanet, distanceTraveled }) {
   return data.map((item, i) => {
     const distance = -Math.log10(item.distance_from_earth_ly + 1) * distanceScale;
     const x = distance * ANGLE_FACTOR;
     const z = distance;
+// ⬇️ RUNS ON IMPORT (once)
 
 /*     console.log(data) */
     return (
@@ -19,15 +22,30 @@ export default function SpaceComponents({ data, planetRefs, distanceScale, ANGLE
         {/* <Html position={[0, 2, 0]} center style={{ color: 'white', fontSize: '16px', pointerEvents: 'none' }}>
           {item.screen_name}
         </Html> */}
+      {item.animated ? (
+         <Model
+          position={[0, 0, 0]}
+          scale={1}
+          model={"gw4"}
+          reachedPlanet={reachedPlanet}
+          distance={distanceTraveled}
+          animated={true}
+
+        />
+      ) : (
+    
+
         <LoadModel
           position={[0, 0, 0]}
           scale={item.scale}
           model={item.fake_name}
           color={item.color}
           {...(item.rotation ? { rotation: item.rotation } : {})}
-          emissiveIntensity = {item.emissiveIntensity}
-          emissiveColor = {item.emissiveColor}
+          emissiveIntensity={item.emissiveIntensity}
+          emissiveColor={item.emissiveColor}
         />
+      )}
+
         {/* <LoadModel2 model={item.fake_name} position={[0,0,0]} scale={item.scale} color={item.color} {...(item.rotation ? { rotation: item.rotation } : {})}
           emissiveIntensity = {item.emissiveIntensity}
           emissiveColor = {item.emissiveColor}/> */}

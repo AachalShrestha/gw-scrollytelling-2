@@ -1,10 +1,9 @@
 [
   {
     "name": "neptune",
-    "fake_name": "blackhole",
+    "fake_name": "neptune",
     "screen_name": "Neptune",
-    "rotation": [-100, 90, 90],
-    "scale": 0.01,
+    "scale": 1,
     "emissiveIntensity": 0.12,
     "distance_from_earth_ly": 0.081000,
     "description": "The farthest major planet in our solar system, a cold ice giant."
@@ -58,7 +57,7 @@
   },
    {
     "name": "edge_milky_way",
-    "fake_name": "elliptical_galaxy",
+    "fake_name": "galaxy",
     "screen_name": "Edge of the Milky Way",
     "scale": 1,
     "emissiveIntensity": 0.04,
@@ -76,11 +75,11 @@
   },
   {
     "name": "GW140915",
-    "fake_name": "gw-holes",
+    "fake_name": "gw3",
     "screen_name": "GW140915",
     "color": "0xffffff",
     "animated": true,
-    "scale": 0.2,
+    "scale": 0.3,
     "rotation": [-90, 0, 0],
     "emissiveIntensity": 0.15,
     "distance_from_earth_ly": 1300000000,

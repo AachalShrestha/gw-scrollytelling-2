@@ -4,6 +4,7 @@ import './index.css'
 import App from './App.jsx'
 import Example from './Example.tsx'
 import Interface from './interface.jsx'
+import Scene from './try/Scene.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

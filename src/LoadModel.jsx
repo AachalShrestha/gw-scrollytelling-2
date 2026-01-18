@@ -25,7 +25,7 @@ const LoadModel = forwardRef(
     // ▶️ PLAY ANIMATION
 
     useEffect(() => {
-      if (!animated || !actions || !names.length) return;
+      if (!animated) return;
 
       const action = actions[names[0]];
       if (!action) return;
