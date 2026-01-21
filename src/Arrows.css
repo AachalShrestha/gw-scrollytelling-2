@@ -25,3 +25,7 @@
   background-color: white !important;
   color: black !important;
 }
+
+.arrowInactive {
+    opacity: 0.1;
+}

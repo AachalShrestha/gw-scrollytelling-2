@@ -6,7 +6,7 @@ import gsap from "gsap"
 
 export default function Model({
   model,
-  scale = 0.2,
+  scale,
   position = [0, 0, 0],
   rotation,
   emissiveColor = "#39FF14",
@@ -59,14 +59,14 @@ useEffect(() => {
   const action = actions[names[0]]
   if (!action) return
 
-  const THRESHOLD = 2773319
+  const THRESHOLD = 9000000
 
   // 🔼 Crossing UP
   if (distance > THRESHOLD && !hasPlayedRef.current) {
     console.log("play anim")
 
     hasPlayedRef.current = true
-    targetSpeed.current = 3
+    targetSpeed.current = 5
 
     action.reset()
     action.setLoop(THREE.LoopOnce, 1)

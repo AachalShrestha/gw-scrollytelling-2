@@ -1,14 +1,16 @@
 
 @import url('https://fonts.googleapis.com/css2?family=BBH+Hegarty&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Jersey+10&display=swap');
-@font-face {
-  font-family: clashDisplay;
-  src: url(/ClashDisplay-Bold.ttf);
-}
+
 
 @font-face {
   font-family: clashDisplaySemi;
   src: url(/ClashDisplay-Semibold.woff);
+}
+
+@font-face {
+  font-family: HelveticaNeueLTPro;
+  src: url(/HelveticaNeueLTProBdEx.otf);
 }
 
 @font-face {
@@ -63,13 +65,22 @@ body {
 }
 
 .font-big{
-  font-family: clashDisplaySemi;
+  font-family: HelveticaNeueLTPro;
   font-weight: 100;
   font-style: normal;
   font-size: 3em;
 }
 
+.copy1{
+  margin-top: -20px;
+}
+.copy2, .copy3, .copy4, .copy5{
+ 
+  margin-top: 0px;
+}
+
 .copy3 h1{
+  margin: 0;
   font-size: 3rem;
 }
 h1, p{
@@ -127,7 +138,7 @@ p{
 }
 
 .font-big{
-  font-family: clashDisplaySemi;
+  font-family: HelveticaNeueLTPro;
   margin: 0;
   line-height: 1.2;
   font-size: 5rem;
@@ -135,12 +146,13 @@ p{
 }
 
 .font-medium{
-  font-family: clashDisplaySemi;
+  font-family: HelveticaNeueLTPro;
   font-weight: 100;
   font-style: normal;
   font-size: 3rem;
 }
 
 .start-copy-container p{
+  margin: 0;
   font-size: 14pt;
 }

@@ -1,83 +1,130 @@
-import gsap from "gsap" 
+import gsap from "gsap"
 import "./Arrows.css"
-import { forwardRef, useEffect, useRef, useState } from "react";
+import { forwardRef, useEffect, useRef, useState } from "react"
 
+const NORMAL_SPEED = 0.2
+const BOOSTED_SPEED = 0.7
 
 const ArrowButtons = forwardRef(function ArrowButtons(
-  { setSpeed, ...props },
+  { setSpeed },
   ref
-){
-  const containerRef = useRef(null);
-  const [isPressed, setIsPressed] = useState(false);
+) {
+  const containerRef = useRef(null)
 
-  const NORMAL_SPEED = 0.2;
-  const BOOSTED_SPEED = 0.7;  
+  const [isBoosting, setIsBoosting] = useState(false)
+  const [activeKeys, setActiveKeys] = useState({
+    Z: false,
+    S: false,
+  })
+
+  /* -------------------------------
+     VISUAL FEEDBACK (GSAP)
+  -------------------------------- */
   useEffect(() => {
-    // set base opacity for all arrowsµ µ
-    console.log(isPressed)
-    gsap.set(".arrow", { opacity: 0.3 });
+    gsap.to(".arrow-Z", {
+      opacity: activeKeys.Z ? 1 : 0.3,
+      duration: 0.15,
+      ease: "power2.out",
+    })
 
-    // animate only active arrows
-    gsap.to(".arrow-activ e", {
-      opacity: 1,
-      duration: 2,
-      repeat: -1,
-      yoyo: true,
-      ease: "power1.inOut",
-    });
-  }, []);
+    gsap.to(".arrow-S", {
+      opacity: activeKeys.S ? 1 : 0.3,
+      duration: 0.15,
+      ease: "power2.out",
+    })
+  }, [activeKeys])
 
- useEffect(() => {
-  const handleKeyDown = (e) => {
-    if (e.code === "Space") {
-      setSpeed(BOOSTED_SPEED);
-      setIsPressed(true);
+  /* -------------------------------
+     KEYBOARD HANDLING
+  -------------------------------- */
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      const key = e.key.toLowerCase()
+
+      if (e.code === "Space") {
+        setSpeed(BOOSTED_SPEED)
+        setIsBoosting(true)
+      }
+
+      if (key === "z") {
+        setActiveKeys((k) => ({ ...k, Z: true }))
+      }
+
+      if (key === "s") {
+        setActiveKeys((k) => ({ ...k, S: true }))
+      }
     }
-  };
 
-  const handleKeyUp = (e) => {
-    if (e.code === "Space") {
-      setSpeed(NORMAL_SPEED);
-      setIsPressed(false);
+    const onKeyUp = (e) => {
+      const key = e.key.toLowerCase()
+
+      if (e.code === "Space") {
+        setSpeed(NORMAL_SPEED)
+        setIsBoosting(false)
+      }
+
+      if (key === "z") {
+        setActiveKeys((k) => ({ ...k, Z: false }))
+      }
+
+      if (key === "s") {
+        setActiveKeys((k) => ({ ...k, S: false }))
+      }
     }
-  };
 
-  window.addEventListener("keydown", handleKeyDown);
-  window.addEventListener("keyup", handleKeyUp);
+    window.addEventListener("keydown", onKeyDown)
+    window.addEventListener("keyup", onKeyUp)
 
-  return () => {
-    window.removeEventListener("keydown", handleKeyDown);
-    window.removeEventListener("keyup", handleKeyUp);
-  };
-}, []);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown)
+      window.removeEventListener("keyup", onKeyUp)
+    }
+  }, [setSpeed])
+
+  /* -------------------------------
+     RENDER
+  -------------------------------- */
   return (
     <div
       className="arrowButtons-container"
       ref={(node) => {
-        containerRef.current = node;
-        if (typeof ref === "function") ref(node);
-        else if (ref) ref.current = node;
+        containerRef.current = node
+        if (typeof ref === "function") ref(node)
+        else if (ref) ref.current = node
       }}
     >
-      <div className="arrowUp arrow-active arrow">Z</div>
+      {/* UP */}
+      <div className="arrow arrow-Z">Z</div>
 
+      {/* LEFT / DOWN / RIGHT */}
       <div className="arrowButtons-bottomRow">
-        <div className="arrowDown arrow arrow-inactive">X</div>
-        <div className="arrowLeft arrow-active arrow">Q</div>
-        <div className="arrowRight arrow arrow-inactive">D</div>
+        <div className="arrow arrowInactive arrow-Q">Q</div>
+        <div className="arrow arrow-S">S</div>
+        <div className="arrow arrowInactive arrow-D">D</div>
       </div>
+
+      {/* SPEED */}
       <div className="speed-button">
-      <button
-          className={isPressed ? "pressed" : ""}
-          onMouseDown={() => { setSpeed(BOOSTED_SPEED); setIsPressed(true); }}
-          onMouseUp={() => { setSpeed(NORMAL_SPEED); setIsPressed(false); }}
-          
+        <button
+          className={isBoosting ? "pressed" : ""}
+          onMouseDown={() => {
+            setSpeed(BOOSTED_SPEED)
+            setIsBoosting(true)
+          }}
+          onMouseUp={() => {
+            setSpeed(NORMAL_SPEED)
+            setIsBoosting(false)
+          }}
+          onMouseLeave={() => {
+            setSpeed(NORMAL_SPEED)
+            setIsBoosting(false)
+          }}
         >
           SPEED UP
         </button>
-        </div>
+      </div>
     </div>
-  );
-});
+  )
+})
 
-export default ArrowButtons;
+export default ArrowButtons

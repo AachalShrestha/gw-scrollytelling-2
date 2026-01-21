@@ -3,7 +3,7 @@
     "name": "neptune",
     "fake_name": "neptune",
     "screen_name": "Neptune",
-    "scale": 1,
+    "scale": 1.7,
     "emissiveIntensity": 0.12,
     "distance_from_earth_ly": 0.081000,
     "description": "The farthest major planet in our solar system, a cold ice giant."
@@ -57,10 +57,11 @@
   },
    {
     "name": "edge_milky_way",
-    "fake_name": "galaxy",
+    "fake_name": "galaxy-points",
     "screen_name": "Edge of the Milky Way",
     "scale": 1,
-    "emissiveIntensity": 0.04,
+    "emissiveColor": "#00e5ff",
+    "emissiveIntensity": 0.2,
     "distance_from_earth_ly": 52000,
     "description": "The approximate outer boundary of the Milky Way’s stellar disk."
   },
@@ -79,7 +80,7 @@
     "screen_name": "GW140915",
     "color": "0xffffff",
     "animated": true,
-    "scale": 0.3,
+    "scale": 0.003,
     "rotation": [-90, 0, 0],
     "emissiveIntensity": 0.15,
     "distance_from_earth_ly": 1300000000,

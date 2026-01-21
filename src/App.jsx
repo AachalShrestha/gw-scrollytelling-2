@@ -22,7 +22,9 @@ import Copy from './Copy'
 import ArrowButtons from './ArrowButtons'
 import { AsciiEffect } from 'three/examples/jsm/Addons.js'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { color } from 'three/tsl'
+import LoadingScreen from './LoadingScreen'
+
+
 extend({ OutlineEffect })
 gsap.registerPlugin(ScrollTrigger)
 
@@ -195,7 +197,7 @@ const gltf = useLoader(GLTFLoader, '/gw-holes.glb')
           return { ...renderer, render: effect.render, setSize: effect.setSize};
           }}
  */}
-        <Canvas camera={{ position: [0, 0, 5], fov: 75 }} gl={{ toneMapping: THREE.ACESFilmicToneMapping, outputEncoding: THREE.sRGBEncoding }}>
+<Canvas camera={{ position: [0, 0, 5], fov: 75 }} gl={{ toneMapping: THREE.ACESFilmicToneMapping, outputEncoding: THREE.sRGBEncoding }}>
           
           <KeyboardControls map={keyboardMap}>
           <ambientLight intensity={1} />
@@ -205,52 +207,55 @@ const gltf = useLoader(GLTFLoader, '/gw-holes.glb')
             <LoadModel position={[0, 0, 0]} scale={0.22} model="earth3" color="#0E5173" />
         </group>
     <Suspense fallback={null}>    
-      <SpaceComponents
-      data={spaceData}
-      planetRefs={planetRefs}
-      distanceScale={distanceScale}
-      ANGLE_FACTOR={ANGLE_FACTOR}
-      reachedPlanet={reachedPlanet.name}
-      distanceTraveled={realDistanceTravelled}
-      />
-    </Suspense>          
-      
-   <group ref={rocketRef}>
-    <CharacterController
-      followCamera={followCamera}
-      anglefactor={ANGLE_FACTOR}
-      setRealDistance={setRealDistance}
-      setLocalDistance={setLocalDistance}
-      speed={speed}
-      distanceScale={distanceScale}
-      copyRef={copy5}
-      startAnimDone={startAnimDoneState}
-    />
-    </group>
-       <CustomStars count={800} radius={70} />
-       <CustomStars count={1000} radius={200} />
-       <CustomStars count={3000} radius={400}/>
-       <CustomStars count={4000} radius={1500}/>
-       </KeyboardControls>
+          <SpaceComponents
+          data={spaceData}
+          planetRefs={planetRefs}
+          distanceScale={distanceScale}
+          ANGLE_FACTOR={ANGLE_FACTOR}
+          reachedPlanet={reachedPlanet.name}
+          distanceTraveled={realDistanceTravelled}
+          />
+              
+          
+      <group ref={rocketRef}>
+        <CharacterController
+          followCamera={followCamera}
+          anglefactor={ANGLE_FACTOR}
+          setRealDistance={setRealDistance}
+          setLocalDistance={setLocalDistance}
+          speed={speed}
+          distanceScale={distanceScale}
+          copyRef={copy5}
+          startAnimDone={startAnimDoneState}
+        />
+        </group>
+          <CustomStars count={800} radius={70} />
+          <CustomStars count={1000} radius={200} />
+          <CustomStars count={3000} radius={400}/>
+          <CustomStars count={4000} radius={1500}/>
 
-    <primitive object={gltf.scene} />
+        </Suspense>   
+          </KeyboardControls>
 
-         {/* postprocessing */}
-    <EffectComposer>
-      <ColorDepth bits={9} />
-      <Noise opacity={0.07} />
-      <DotScreen
-        
-        angle={Math.PI * 0.7} // angle of the dot pattern
-        scale={1.2} // scale of the dot pattern
-      />
+        <primitive object={gltf.scene} />
 
-      <Outlines
-        thickness={3}
-        color={"#ffffff"}
-        angle={0}
-      />
-    </EffectComposer>
+            {/* postprocessing */}
+        <EffectComposer>
+          <ColorDepth bits={9} />
+          <Noise opacity={0.07} />
+          <DotScreen
+            
+            angle={Math.PI * 0.7} // angle of the dot pattern
+            scale={1.2} // scale of the dot pattern
+          />
+
+          <Outlines
+            thickness={3}
+            color={"#ffffff"}
+            angle={0}
+          />
+        </EffectComposer>
+    
  </Canvas>
 
          {/* FIXED UI OVERLAY */}

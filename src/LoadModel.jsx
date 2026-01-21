@@ -18,33 +18,20 @@ const LoadModel = forwardRef(
     },
     ref
   ) => {
-    const group = useRef();
-    const { scene, animations } = useGLTF(`/${model}.glb`);
-    const { actions, names } = useAnimations(animations, group);
-
-    // ▶️ PLAY ANIMATION
-
-    useEffect(() => {
-      if (!animated) return;
-
-      const action = actions[names[0]];
-      if (!action) return;
-
-      action.reset().play();
-
-      return () => action.stop();
-    }, [animated, actions, names]);
+  
+    const { scene } = useGLTF(`/${model}.glb`);
+    
 
     // ▶️ ROTATION
     useEffect(() => {
       if (!ref?.current || !rotation) return;
 
       ref.current.rotation.set(
-        THREE.MathUtils.degToRad(rotation[0] || 0),
-        THREE.MathUtils.degToRad(rotation[1] || 0),
-        THREE.MathUtils.degToRad(rotation[2] || 0)
+        THREE.MathUtils.degToRad(90),
+        THREE.MathUtils.degToRad(200),
+        THREE.MathUtils.degToRad(100)
       );
-    }, [rotation]);
+    });
 
     // ▶️ FLOAT
     useFrame(() => {
@@ -67,7 +54,7 @@ const LoadModel = forwardRef(
 
             material.emissiveIntensity =
               model === "earth" ? 0.1 : emissiveIntensity ?? 0.16;
-
+/* model === "earth" ? 0.1 : emissiveIntensity ?? 0.16 */
             material.side = THREE.DoubleSide;
             material.needsUpdate = true;
 

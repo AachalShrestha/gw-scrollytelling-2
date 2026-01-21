@@ -25,8 +25,8 @@ export default function SpaceComponents({ data, planetRefs, distanceScale, ANGLE
       {item.animated ? (
          <Model
           position={[0, 0, 0]}
-          scale={1}
-          model={"gw4"}
+          scale={0.3}
+          model={"gw4"}s
           reachedPlanet={reachedPlanet}
           distance={distanceTraveled}
           animated={true}
