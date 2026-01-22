@@ -151,3 +151,21 @@ p, span, h1, h2, h3 {
   z-index: 0;        /* behind UI & canvas */
   pointer-events: none;
 }
+
+.loading-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+}
+
+.loading-logo {
+  width: 250px;
+  height: 250px;
+}

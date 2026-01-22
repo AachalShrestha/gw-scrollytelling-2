@@ -3,6 +3,7 @@ import { Html, Edges, FirstPersonControls, GizmoHelper, GizmoViewcube, GizmoView
 import React, { useRef, useLayoutEffect, useEffect, useState, Suspense } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { LoadingManager } from 'three'
 import './App.css'
 import * as THREE from 'three'
 import { OutlineEffect } from 'three/examples/jsm/effects/OutlineEffect.js'
@@ -72,16 +73,11 @@ export default function App() {
 
   const [isPressed, setIsPressed] = useState(false);
 
+  const loadingManager = new LoadingManager();
+  loadingManager.onProgress = (url, loaded, total) => {
+    console.log(`Loading file: ${url}. Loaded ${loaded} of ${total} files.`);
+  }
 
-
-/*  const tl = gsap.timeline({
-    scrollTrigger: {
-      trigger: '#scroll-container',
-      start: 'top top',
-      end: 'bottom bottom',
-      scrub: 5,
-    },
-  }); */
   preloadModels(spaceData)
   useScrollAnimation({
     copyRefs: [copy1, copy2, copy3, copy4, copy5],
@@ -125,35 +121,12 @@ useEffect(() => {
   }
 }, [realDistanceTravelled, spaceData]);
 
-//SPACE BAR PRESS HANDLER
-/*  useEffect(() => {
-  const handleKeyDown = (e) => {
-    if (e.code === "Space") {
-      setSpeed(BOOSTED_SPEED);
-      setIsPressed(true);
-    }
-  };
-
-  const handleKeyUp = (e) => {
-    if (e.code === "Space") {
-      setSpeed(NORMAL_SPEED);
-      setIsPressed(false);
-    }
-  };
-
-  window.addEventListener("keydown", handleKeyDown);
-  window.addEventListener("keyup", handleKeyUp);
-
-  return () => {
-    window.removeEventListener("keydown", handleKeyDown);
-    window.removeEventListener("keyup", handleKeyUp);
-  };
-}, []); */
 const gltf = useLoader(GLTFLoader, '/gw-holes.glb')
 
   return (
     <>
       {/* FIXED CANVAS */}
+      <LoadingScreen />
       <div
         style={{
           position: "fixed",
@@ -199,108 +172,63 @@ const gltf = useLoader(GLTFLoader, '/gw-holes.glb')
  */}
 <Canvas camera={{ position: [0, 0, 5], fov: 75 }} gl={{ toneMapping: THREE.ACESFilmicToneMapping, outputEncoding: THREE.sRGBEncoding }}>
           
-          <KeyboardControls map={keyboardMap}>
-          <ambientLight intensity={1} />
-          <directionalLight position={[1, 5, 2]} intensity={1} />
+  <KeyboardControls map={keyboardMap}>
+      <ambientLight intensity={1} />
+      <directionalLight position={[1, 5, 2]} intensity={1} />
 
-         <group ref={earthRef}> 
-            <LoadModel position={[0, 0, 0]} scale={0.22} model="earth3" color="#0E5173" />
-        </group>
-    <Suspense fallback={null}>    
-          <SpaceComponents
+      <group ref={earthRef}>
+        <LoadModel position={[0, 0, 0]} scale={0.22} model="earth3" color="#0E5173" />
+      </group>
+
+      {/* Suspense only for async loaded models */}
+      <Suspense fallback={null}>
+        <SpaceComponents
           data={spaceData}
           planetRefs={planetRefs}
           distanceScale={distanceScale}
           ANGLE_FACTOR={ANGLE_FACTOR}
           reachedPlanet={reachedPlanet.name}
           distanceTraveled={realDistanceTravelled}
-          />
-              
-          
-      <group ref={rocketRef}>
-        <CharacterController
-          followCamera={followCamera}
-          anglefactor={ANGLE_FACTOR}
-          setRealDistance={setRealDistance}
-          setLocalDistance={setLocalDistance}
-          speed={speed}
-          distanceScale={distanceScale}
-          copyRef={copy5}
-          startAnimDone={startAnimDoneState}
         />
+
+        <group ref={rocketRef}>
+          <CharacterController
+            followCamera={followCamera}
+            anglefactor={ANGLE_FACTOR}
+            setRealDistance={setRealDistance}
+            setLocalDistance={setLocalDistance}
+            speed={speed}
+            distanceScale={distanceScale}
+            copyRef={copy5}
+            startAnimDone={startAnimDoneState}
+          />
         </group>
-          <CustomStars count={800} radius={70} />
-          <CustomStars count={1000} radius={200} />
-          <CustomStars count={3000} radius={400}/>
-          <CustomStars count={4000} radius={1500}/>
 
-        </Suspense>   
-          </KeyboardControls>
+        <CustomStars count={800} radius={70} />
+        <CustomStars count={1000} radius={200} />
+        <CustomStars count={3000} radius={400} />
+        <CustomStars count={4000} radius={1500} />
+      </Suspense>
 
-        <primitive object={gltf.scene} />
+      <primitive object={gltf.scene} />
 
-            {/* postprocessing */}
-        <EffectComposer>
-          <ColorDepth bits={9} />
-          <Noise opacity={0.07} />
-          <DotScreen
-            
-            angle={Math.PI * 0.7} // angle of the dot pattern
-            scale={1.2} // scale of the dot pattern
-          />
-
-          <Outlines
-            thickness={3}
-            color={"#ffffff"}
-            angle={0}
-          />
-        </EffectComposer>
+      {/* postprocessing */}
+      <EffectComposer>
+        <ColorDepth bits={9} />
+        <Noise opacity={0.07} />
+        <DotScreen angle={Math.PI * 0.7} scale={1.2} />
+        <Outlines thickness={3} color="#ffffff" angle={0} />
+      </EffectComposer>
+    </KeyboardControls>
     
  </Canvas>
-
-         {/* FIXED UI OVERLAY */}
-        
-    <div className="ui-layer">
-{/*       <div className="speed-button">
-        <button
-          className={isPressed ? "pressed" : ""}
-          onMouseDown={() => { setSpeed(BOOSTED_SPEED); setIsPressed(true); }}
-          onMouseUp={() => { setSpeed(NORMAL_SPEED); setIsPressed(false); }}
-          
-        >
-          SPEED UP
-        </button>
-      </div> */}
-
-    {/* <DistanceCount distanceFromEarth={realDistanceTravelled} />
-    <Copy distanceTraveled={realDistanceTravelled} /> */}
-  </div>
-
-        
-    {/* FIXED UI OVERLAY */}
-
-    </div>
+</div>
 
     <div className="ui-layer">
- {/*      <div className="speed-button">
-        <button
-          className={isPressed ? "pressed" : ""}
-          onMouseDown={() => { setSpeed(BOOSTED_SPEED); setIsPressed(true); }}
-          onMouseUp={() => { setSpeed(NORMAL_SPEED); setIsPressed(false); }}
-          
-        >
-          SPEED UP
-        </button>
-        </div> */}
-
       <ArrowButtons ref={arrowButtonsRef} setSpeed={setSpeed}/>   
       <Copy distanceTraveled={localDistanceTravelled} reachedPlanet={reachedPlanet}   ref={reachedPlanetCopyRef} setPlayGwAnim={setPlayGwAnim}/>
       <DistanceCount distanceFromEarth={realDistanceTravelled} ref={distanceCounterRef}/>
 
-    {/*   <div className='reachedPlanet'>s
-        <h1>Reached {reachedPlanet}</h1>
-      </div> */}
-     {/*  <Grid /> */}
     </div>
       {/* SCROLL AREA */}
       <div
